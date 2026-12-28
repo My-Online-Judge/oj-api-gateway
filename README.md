@@ -32,8 +32,8 @@ property-defined routes, not to the Java DSL routes in `GatewayRoutes`.
 
 | Env | Default | Meaning |
 |---|---|---|
-| `SUBMISSION_URI` | `http://submission-service:8000` | upstream for `/api/v1/{submissions,languages,judge-servers}/**` |
-| `IDENTITY_URI` | `http://identity-service:8000` | upstream for `/api/v1/{auth,users,roles,permissions,security}/**` and `/api/v1/contact` (its POST is the one request a banned client may make) |
+| `SUBMISSION_URI` | `http://submission-service:8000` | upstream for `/api/v1/{submissions,languages,judge-servers}/**` and `/api/v1/audit/submission` |
+| `IDENTITY_URI` | `http://identity-service:8000` | upstream for `/api/v1/{auth,users,roles,permissions,security}/**`, `/api/v1/audit/identity` and `/api/v1/contact` (its POST is the one request a banned client may make) |
 | `PROBLEM_URI` | `http://problem-service:8000` | upstream for `/api/v1/problems` and `/api/v1/problems/**` |
 | `SPRING_PROFILES_ACTIVE` | — | `dev` also routes Swagger UI / `/v3/api-docs` to submission-service |
 | `JAVA_TOOL_OPTIONS` | — | `-javaagent:/otel/opentelemetry-javaagent.jar` enables tracing (agent is in the image) |
