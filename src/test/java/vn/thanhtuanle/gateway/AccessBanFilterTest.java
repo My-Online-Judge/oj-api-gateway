@@ -79,4 +79,18 @@ class AccessBanFilterTest extends GatewayTestSupport {
 
         assertThat(registry.counter("oj.redis.fallback", "lookup", "ban").count()).isEqualTo(before + 1);
     }
+
+    @Test
+    void aBannedClientMayWriteToTheAdmins_andNothingElse() {
+        bans.banned.add("ip:127.0.0.1");
+
+        client.post().uri("/api/v1/contact").exchange().expectStatus().isOk();
+        assertThat(IDENTITY.received()).hasSize(1);
+
+        client.get().uri("/api/v1/contact").exchange().expectStatus().isForbidden();
+        client.post().uri("/api/v1/contact/").exchange().expectStatus().isForbidden();
+        client.post().uri("/api/v1/contact/../auth/login").exchange().expectStatus().isNotFound(); // no such route
+        client.post().uri("/api/v1/auth/login").exchange().expectStatus().isForbidden();
+        assertThat(IDENTITY.received()).hasSize(1);
+    }
 }
