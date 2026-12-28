@@ -18,17 +18,19 @@ class GatewayRoutes {
     /** Owned by identity-service since sub-project 1b. */
     static final String[] IDENTITY_PATHS = {
             "/api/v1/auth/**", "/api/v1/users/**", "/api/v1/roles/**", "/api/v1/permissions/**", "/api/v1/security/**",
-            CONTACT_PATH};
+            "/api/v1/audit/identity", CONTACT_PATH};
 
     /** Owned by submission-service (oj-submission-service). */
-    static final String[] SUBMISSION_PATHS = {"/api/v1/submissions/**", "/api/v1/languages/**", "/api/v1/judge-servers/**"};
+    static final String[] SUBMISSION_PATHS = {"/api/v1/submissions/**", "/api/v1/languages/**", "/api/v1/judge-servers/**",
+            "/api/v1/audit/submission"};
 
     /** A problem-scoped action owned by submission-service; routed ahead of the problem-service wildcard. */
     static final String[] SUBMISSION_PROBLEM_PATHS = {"/api/v1/problems/{slug}/rejudge"};
 
     /** Owned by problem-service since sub-project 2b. */
     static final String[] PROBLEM_PATHS = {
-            "/api/v1/problems", "/api/v1/problems/**", "/api/v1/contests", "/api/v1/contests/**"};
+            "/api/v1/problems", "/api/v1/problems/**", "/api/v1/contests", "/api/v1/contests/**",
+            "/api/v1/audit/problem"};
 
     /** A user-scoped read owned by submission-service; routed ahead of identity's {@code /api/v1/users/**}; matches a UUID user id only, so {@code /users/public/stats} stays identity's. */
     static final String USER_STATS_PATH = "/api/v1/users/{userId:[0-9a-fA-F-]{36}}/stats";

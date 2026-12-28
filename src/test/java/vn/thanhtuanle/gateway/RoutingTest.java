@@ -34,7 +34,8 @@ class RoutingTest extends GatewayTestSupport {
     @ParameterizedTest
     @ValueSource(strings = {"/api/v1/auth/me", "/api/v1/auth/login", "/api/v1/users", "/api/v1/users/42/roles", "/api/v1/users/42/statsx",
             "/api/v1/users/public/stats", "/api/v1/users/00000000-0000-0000-0000-000000000001/statsx",
-            "/api/v1/roles", "/api/v1/permissions", "/api/v1/security/bans?page=0", "/api/v1/contact"})
+            "/api/v1/roles", "/api/v1/permissions", "/api/v1/security/bans?page=0", "/api/v1/contact",
+            "/api/v1/audit/identity"})
     void identityPathsGoToIdentityService(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isOk()
@@ -45,7 +46,7 @@ class RoutingTest extends GatewayTestSupport {
     @ParameterizedTest
     @ValueSource(strings = {"/api/v1/problems", "/api/v1/problems?page=0&size=10&status=ACTIVE",
             "/api/v1/problems/a-plus-b", "/api/v1/problems/a-plus-b/test-cases",
-            "/api/v1/problems/a-plus-b/rejudge-x"})
+            "/api/v1/problems/a-plus-b/rejudge-x", "/api/v1/audit/problem"})
     void problemPathsGoToProblemService(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isOk()
@@ -99,7 +100,7 @@ class RoutingTest extends GatewayTestSupport {
 
     @ParameterizedTest
     @ValueSource(strings = {"/api/v1/submissions", "/api/v1/submissions/user/42", "/api/v1/submissions/s1",
-            "/api/v1/languages", "/api/v1/judge-servers"})
+            "/api/v1/languages", "/api/v1/judge-servers", "/api/v1/audit/submission"})
     void submissionPathsGoToSubmissionService(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isOk()
@@ -111,7 +112,8 @@ class RoutingTest extends GatewayTestSupport {
 
     // Since sub-project 3a no service owns "the rest": an unclaimed API path is the gateway's own 404.
     @ParameterizedTest
-    @ValueSource(strings = {"/api/v1/foo", "/api/v1/usersx", "/api/v1/problemsx", "/api/v1/submissionsx", "/api/v1/contestsx"})
+    @ValueSource(strings = {"/api/v1/foo", "/api/v1/usersx", "/api/v1/problemsx", "/api/v1/submissionsx", "/api/v1/contestsx",
+            "/api/v1/audit", "/api/v1/audit/foo"})
     void unclaimedApiPathsAreA404FromTheGateway(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isNotFound()
