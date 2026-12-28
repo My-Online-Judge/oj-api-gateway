@@ -10,6 +10,7 @@ import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
@@ -21,7 +22,7 @@ import vn.thanhtuanle.oj.common.client.ClientFingerprint;
  * Refuses requests from a banned IP ({@link EdgeClientIp}: the socket peer, or behind the edge the first
  * X-Forwarded-For hop Caddy wrote — no client can spoof either) or a banned device ({@link ClientFingerprint}, the
  * rule the bans were recorded with). Fails open: when the ban store is unreachable the request goes through, as it
- * did in judge-api.
+ * did in judge-api. A banned client may still write to the admins, to ask for the ban to be lifted.
  */
 @Component
 class AccessBanFilter implements GlobalFilter, Ordered {
@@ -55,6 +56,9 @@ class AccessBanFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
+        if (request.getMethod() == HttpMethod.POST && GatewayRoutes.CONTACT_PATH.equals(request.getURI().getRawPath())) {
+            return chain.filter(exchange);
+        }
         String ip = EdgeClientIp.resolve(exchange, trustForwardedFor);
         String device = ClientFingerprint.deviceHash(
                 request.getHeaders().getFirst("X-Device-Id"), request.getHeaders().getFirst(HttpHeaders.USER_AGENT));
