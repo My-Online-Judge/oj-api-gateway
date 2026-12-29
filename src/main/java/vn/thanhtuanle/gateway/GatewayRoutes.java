@@ -30,7 +30,7 @@ class GatewayRoutes {
     /** Owned by problem-service since sub-project 2b. */
     static final String[] PROBLEM_PATHS = {
             "/api/v1/problems", "/api/v1/problems/**", "/api/v1/contests", "/api/v1/contests/**",
-            "/api/v1/audit/problem"};
+            "/api/v1/leaderboard", "/api/v1/audit/problem"};
 
     /** A user-scoped read owned by submission-service; routed ahead of identity's {@code /api/v1/users/**}; matches a UUID user id only, so {@code /users/public/stats} stays identity's. */
     static final String USER_STATS_PATH = "/api/v1/users/{userId:[0-9a-fA-F-]{36}}/stats";
