@@ -57,7 +57,8 @@ class RoutingTest extends GatewayTestSupport {
 
     @ParameterizedTest
     @ValueSource(strings = {"/api/v1/contests", "/api/v1/contests/spring-cup", "/api/v1/contests/spring-cup/scoreboard",
-            "/api/v1/contests/spring-cup/problems/A"})
+            "/api/v1/contests/spring-cup/problems/A", "/api/v1/contests/spring-cup/virtual/scoreboard",
+            "/api/v1/leaderboard"})
     void contestPathsGoToProblemService(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isOk()
@@ -113,7 +114,7 @@ class RoutingTest extends GatewayTestSupport {
     // Since sub-project 3a no service owns "the rest": an unclaimed API path is the gateway's own 404.
     @ParameterizedTest
     @ValueSource(strings = {"/api/v1/foo", "/api/v1/usersx", "/api/v1/problemsx", "/api/v1/submissionsx", "/api/v1/contestsx",
-            "/api/v1/audit", "/api/v1/audit/foo"})
+            "/api/v1/leaderboardx", "/api/v1/audit", "/api/v1/audit/foo"})
     void unclaimedApiPathsAreA404FromTheGateway(String path) {
         client.get().uri(path).exchange()
                 .expectStatus().isNotFound()
